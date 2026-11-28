@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Undangan Pernikahan Elsa & Dikot</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.png">
+    <link rel="icon" type="image/png" href="favicon.png">
     <style>
         * {
             margin: 0;
@@ -19,32 +19,31 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            min-height: 100dvh;
             overflow: hidden;
         }
 
-        /* Container Mobile View Only */
-        /* Container Mobile View 1080x1920 (Rasio 9:16) */
-        .mobile-frame,
-        .mobile-container {
-            width: 100%;
+        /* Container Mobile View 1080x1920 (Rasio 9:16) + Container Query */
+        .mobile-frame {
+            width: 100vw;
             height: 100vh;
             height: 100dvh;
             max-width: 1080px;
             max-height: 1920px;
-            aspect-ratio: 9 / 16;
             position: relative;
             background-color: #000;
             overflow: hidden;
-            box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
+            container-type: size; /* Mengaktifkan satuan cqw & cqh di dalam frame */
         }
 
-        /* Penyesuaian otomatis di layar desktop/landscape agar rasio 9:16 tetap presisi */
-        @media (min-aspect-ratio: 9/16) {
-            .mobile-frame,
-            .mobile-container {
+        /* Rasio 9:16 presisi saat dibuka di layar laptop/desktop */
+        @media (min-width: 768px) and (orientation: landscape) {
+            .mobile-frame {
                 width: auto;
                 height: 100dvh;
                 max-height: 1920px;
+                aspect-ratio: 9 / 16;
             }
         }
 
@@ -59,72 +58,62 @@
             z-index: 1;
         }
 
-        /* Gradasi tipis di bagian bawah agar teks & tombol terbaca jelas */
-        .bottom-gradient {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 55%;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 100%);
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        /* Area Nama Tamu & Tombol Buka Undangan */
+        /* Area Nama Tamu & Tombol Buka Undangan (Responsif Proporsional) */
         .invitation-footer {
             position: absolute;
-            top: 400px;
-            bottom: 500px;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: auto;
+            height: 100%;
             z-index: 3;
-            padding: 32px 24px 52px;
+            padding: 0 6cqw;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             align-items: center;
             text-align: center;
-            color: #ffffff;
-            inset: 0;
-            justify-content: center; /* Tengah secara vertikal */
-            align-items: center;     /* Tengah secara horizontal */
+            /* Jarak posisi turun proporsional mengikuti tinggi frame (menggantikan margin-top 110px) */
+            padding-top: 14cqh;
         }
 
         .guest-label {
-            font-size: 11px;
+            /* Otomatis menyesuaikan lebar frame (setara ~11px di HP hingga ~30px di 1080p) */
+            font-size: clamp(11px, 3.1cqw, 32px);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 0.4cqw;
             text-transform: uppercase;
             color: #242843;
-            margin-top: 110px;
-            margin-bottom: 10px;
+            margin-bottom: 1.2cqh;
         }
 
         .guest-name {
-            font-size: 24px;
+            /* Otomatis menyesuaikan lebar frame (setara ~22px di HP hingga ~64px di 1080p) */
+            font-size: clamp(20px, 6.2cqw, 66px);
             font-weight: 800;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.15cqw;
+            line-height: 1.2;
             color: #005c81;
-            margin-bottom: 15px;
-            min-height: 30px;
-            text-shadow: 0 1px 6px rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.2cqh;
+            width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
         }
 
         .btn-open {
             background-color: #4b8beb;
-            color: #fff;
+            color: #ffffff;
             border: none;
-            padding: 12px 20px;
+            /* Padding & ukuran font tombol ikut skala frame */
+            padding: clamp(10px, 1.6cqh, 28px) clamp(18px, 5.5cqw, 52px);
             border-radius: 50px;
-            font-size: 14px;
+            font-size: clamp(13px, 3.6cqw, 38px);
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            box-shadow: 0 6px 20px #e4e9ee;
+            gap: 2cqw;
+            box-shadow: 0 6px 20px rgba(75, 139, 235, 0.4);
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
@@ -134,8 +123,8 @@
         }
 
         .btn-open svg {
-            width: 18px;
-            height: 18px;
+            width: clamp(16px, 4.2cqw, 42px);
+            height: clamp(16px, 4.2cqw, 42px);
             fill: currentColor;
         }
     </style>
@@ -148,9 +137,6 @@
             <source src="video/1.mp4" type="video/mp4">
             Browser Anda tidak mendukung pemutaran video.
         </video>
-
-        <!-- Gradasi Gelap Bagian Bawah -->
-        <!-- <div class="bottom-gradient"></div> -->
 
         <!-- Nama Tujuan Undangan & Tombol -->
         <div class="invitation-footer">
@@ -175,12 +161,12 @@
             document.getElementById('guest-name').textContent = guestName;
         }
 
-        // Redirect ke index.html dan teruskan nama tamu jika ada
+        // Redirect ke halaman utama undangan sambil meneruskan nama tamu & trigger audio
         function openInvitation() {
-    const urlParams = new URLSearchParams(window.location.search);
-    urlParams.set('play', '1'); // Tandai agar audio langsung diputar
-    window.location.href = `opening.html?${urlParams.toString()}`;
-}
+            const urlParams = new URLSearchParams(window.location.search);
+            urlParams.set('play', '1');
+            window.location.href = `index.html?${urlParams.toString()}`;
+        }
     </script>
 
 </body>
