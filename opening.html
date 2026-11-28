@@ -23,27 +23,28 @@
             overflow: hidden;
         }
 
-        /* Container Mobile View 1080x1920 (Rasio 9:16) + Container Query */
-        .mobile-frame {
-            width: 100vw;
+        /* Container Mobile View 1080x1920 (Rasio 9:16) */
+        .mobile-frame,
+        .mobile-container {
+            width: 100%;
             height: 100vh;
             height: 100dvh;
             max-width: 1080px;
             max-height: 1920px;
+            aspect-ratio: 9 / 16;
             position: relative;
             background-color: #000;
             overflow: hidden;
-            box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
-            container-type: size; /* Mengaktifkan satuan cqw & cqh di dalam frame */
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
         }
 
-        /* Rasio 9:16 presisi saat dibuka di layar laptop/desktop */
-        @media (min-width: 768px) and (orientation: landscape) {
-            .mobile-frame {
+        /* Penyesuaian otomatis di layar desktop/landscape agar rasio 9:16 tetap presisi */
+        @media (min-aspect-ratio: 9/16) {
+            .mobile-frame,
+            .mobile-container {
                 width: auto;
                 height: 100dvh;
                 max-height: 1920px;
-                aspect-ratio: 9 / 16;
             }
         }
 
