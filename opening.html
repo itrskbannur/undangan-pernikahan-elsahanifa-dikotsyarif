@@ -133,31 +133,29 @@
         }
 
         /* Floating Navigation Button di Sisi Kanan */
-        .floating-nav {
+       .floating-nav {
             position: absolute;
-            right: 14px;
+            right: 10px;
             top: 75%;
             transform: translateY(-50%);
             z-index: 20;
             display: flex;
             flex-direction: column;
-            gap: 5px;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 10px 6px;
-            border-radius: 30px;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 7px 4px;
+            border-radius: 24px;
             backdrop-filter: blur(6px);
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
         .nav-btn {
-            width: 14px;
-            height: 14px;
-            border-radius: 30%;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
             border: none;
             background: transparent;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 10px;
-            font-weight: bold;
+            color: rgba(255, 255, 255, 0.65);
             cursor: pointer;
             display: flex;
             justify-content: center;
@@ -165,11 +163,16 @@
             transition: all 0.3s ease;
         }
 
+        .nav-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
         .nav-btn.active {
             background: #ffffff;
             color: #111111;
-            transform: scale(1);
-            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
+            transform: scale(1.08);
+            box-shadow: 0 2px 6px rgba(255, 255, 255, 0.4);
         }
 
         /* Tombol Pause/Play Autoplay */
