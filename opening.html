@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Undangan Pernikahan Elsa & Dikot</title>
+    <title>Elsa & Dikot</title>
     <style>
         * {
             margin: 0;
@@ -13,7 +13,7 @@
         }
 
         body {
-            background-color: #0d0d0d;
+            background-color: #111;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -21,7 +21,6 @@
             overflow: hidden;
         }
 
-        /* Container Mobile View Only */
         /* Container Mobile View 1080x1920 (Rasio 9:16) */
         .mobile-frame,
         .mobile-container {
@@ -47,8 +46,54 @@
             }
         }
 
-        /* Video Background Fullscreen */
-        .video-bg {
+        /* Progress Bar Indikator 5 Detik di Bagian Atas */
+        .progress-container {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            z-index: 20;
+            display: flex;
+            gap: 6px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #fff;
+        }
+
+        /* Wrapper Section */
+        .sections-wrapper {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .section {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px;
+            text-align: center;
+            color: #fff;
+        }
+
+        /* Video Background per Section */
+        .section-video {
             position: absolute;
             top: 0;
             left: 0;
@@ -58,129 +103,576 @@
             z-index: 1;
         }
 
-        /* Gradasi tipis di bagian bawah agar teks & tombol terbaca jelas */
-        .bottom-gradient {
+        .section-overlay {
             position: absolute;
-            bottom: 0;
+            top: 0;
             left: 0;
             width: 100%;
-            height: 55%;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 100%);
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
             z-index: 2;
-            pointer-events: none;
         }
 
-        /* Area Nama Tamu & Tombol Buka Undangan */
-        .invitation-footer {
-            position: absolute;
-            top: 400px;
-            bottom: 500px;
-            left: 0;
-            width: 100%;
-            height: auto;
+        .section-content {
+            position: relative;
             z-index: 3;
-            padding: 32px 24px 52px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            color: #ffffff;
-            inset: 0;
-            justify-content: center; /* Tengah secara vertikal */
-            align-items: center;     /* Tengah secara horizontal */
+            max-width: 90%;
         }
 
-        .guest-label {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #242843;
-            margin-top: 110px;
-            margin-bottom: 10px;
+        .section-content h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
         }
 
-        .guest-name {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            color: #005c81;
-            margin-bottom: 15px;
-            min-height: 30px;
-            text-shadow: 0 1px 6px rgba(255, 255, 255, 0.8);
-        }
-
-        .btn-open {
-            background-color: #4b8beb;
-            color: #fff;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            box-shadow: 0 6px 20px #e4e9ee;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .btn-open:active {
-            transform: scale(0.95);
+        .section-content p {
+            font-size: 15px;
+            line-height: 1.6;
             opacity: 0.9;
         }
 
-        .btn-open svg {
+        /* Floating Navigation Button di Sisi Kanan */
+        .floating-nav {
+            position: absolute;
+            right: 14px;
+            top: 70%;
+            transform: translateY(-50%);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px 6px;
+            border-radius: 30px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active {
+            background: #ffffff;
+            color: #111111;
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Tombol Pause/Play Autoplay */
+        .autoplay-toggle {
+            position: absolute;
+            bottom: 20px;
+            right: 16px;
+            z-index: 20;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .music-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 16px;
+            z-index: 20;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .music-toggle.playing {
+            animation: spinMusic 4s linear infinite;
+        }
+
+        @keyframes spinMusic {
+            100% { transform: rotate(360deg); }
+        }
+
+        .nav-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.65);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn svg {
             width: 18px;
             height: 18px;
-            fill: currentColor;
+        }
+
+        .nav-btn.active {
+            background: #ffffff;
+            color: #111111;
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 230px;
+            padding: 12px 26px;
+            background-color: #ffffff;
+            color: #7a3c1f;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-maps:active {
+            transform: scale(0.95);
+            background-color: #f0f0f0;
+        }
+
+        .btn-maps svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+        }
+
+        /* Container Countdown */
+        .countdown-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 170px;
+        }
+
+        .countdown-item {
+            background: rgba(19, 18, 18, 0.15);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(9, 221, 133, 0.25);
+            border-radius: 12px;
+            padding: 12px 10px;
+            min-width: 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-number {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #2b6953;
+        }
+
+        .countdown-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            color: rgba(19, 18, 18, 0.85);
         }
     </style>
 </head>
 <body>
 
-    <div class="mobile-frame">
-        <!-- Video Background -->
-        <video class="video-bg" autoplay muted playsinline>
-            <source src="video/1.mp4" type="video/mp4">
-            Browser Anda tidak mendukung pemutaran video.
-        </video>
+    <div class="mobile-container" id="app-container">
 
-        <!-- Gradasi Gelap Bagian Bawah -->
-        <!-- <div class="bottom-gradient"></div> -->
+        <!-- File Audio Latar (Ganti musik.mp3 dengan file audio Anda) -->
+        <audio id="bg-music" loop preload="auto">
+            <source src="audio/bg-audio.mp3" type="audio/mpeg">
+        </audio>
 
-        <!-- Nama Tujuan Undangan & Tombol -->
-        <div class="invitation-footer">
-            <span class="guest-label">Kepada Yth.</span>
-            <h1 class="guest-name" id="guest-name">Bapak/Ibu/Saudara/i</h1>
+        <!-- Tombol Play/Pause Musik -->
+        <button class="music-toggle" id="music-btn" onclick="toggleMusic()" title="Musik">🎵</button>
+        
+        <!-- Indikator Progress Auto-play -->
+        <div class="progress-container" id="progress-container"></div>
 
-            <button class="btn-open" onclick="openInvitation()">
-                <svg viewBox="0 0 24 24">
-                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        <!-- Floating Navigation Sisi Kanan -->
+        <!-- Floating Navigation Sisi Kanan dengan Ikon -->
+        <div class="floating-nav" id="floating-nav">
+            <!-- 1. Doa / Pembuka -->
+            <button class="nav-btn active" onclick="goToSection(0)" title="Doa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
-                <span>Buka Undangan</span>
             </button>
+
+            <!-- 2. Person / Mempelai -->
+            <button class="nav-btn" onclick="goToSection(1)" title="Mempelai">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </button>
+
+            <!-- 3. Date / Calendar -->
+            <button class="nav-btn" onclick="goToSection(2)" title="Tanggal & Acara">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </button>
+
+            <!-- 4. Location / Lokasi -->
+            <button class="nav-btn" onclick="goToSection(3)" title="Lokasi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+            </button>
+
+            <!-- 5. Ucapan / RSVP -->
+            <button class="nav-btn" onclick="goToSection(4)" title="Ucapan & Doa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Kontrol Auto-play -->
+        <button class="autoplay-toggle" id="autoplay-btn" onclick="toggleAutoPlay()">⏸ Auto: ON</button>
+
+        <!-- Wrapper Semua Section -->
+        <div class="sections-wrapper" id="sections-wrapper">
+            
+            <!-- SECTION 1 -->
+            <section class="section">
+                <video class="section-video" autoplay muted playsinline>
+                    <source src="video/2.mp4" type="video/mp4">
+                </video>
+                <!-- <div class="section-overlay"></div> -->
+                <!-- <div class="section-content">
+                    <h1>The Wedding</h1>
+                    <p>Romeo & Juliet<br>Sabtu, 12 Desember 2026</p>
+                </div> -->
+            </section>
+
+            <!-- SECTION 2 -->
+            <section class="section">
+                <video class="section-video" autoplay muted playsinline>
+                    <source src="video/3.mp4" type="video/mp4">
+                </video>
+                <!-- <div class="section-overlay"></div>
+                <div class="section-content">
+                    <h1>Akad & Resepsi</h1>
+                    <p>Pukul 09.00 WIB - Selesai<br>Bertempat di Gedung Serbaguna</p>
+                </div> -->
+            </section>
+
+            <!-- SECTION 3 -->
+            <section class="section">
+                <video class="section-video" autoplay muted playsinline>
+                    <source src="video/4.mp4" type="video/mp4">
+                </video>
+                <div class="section-content">
+                    <!-- Countdown Hari -->
+                    <div class="countdown-box" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="cd-days">00</span>
+                            <span class="countdown-label">Hari</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="cd-hours">00</span>
+                            <span class="countdown-label">Jam</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="cd-minutes">00</span>
+                            <span class="countdown-label">Menit</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="cd-seconds">00</span>
+                            <span class="countdown-label">Detik</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4 -->
+            <section class="section">
+                <video class="section-video" autoplay muted playsinline>
+                    <source src="video/5.mp4" type="video/mp4">
+                </video>
+                <div class="section-content">
+                    <!-- Ganti href dengan link Google Maps lokasi acara Anda -->
+                    <a href="https://maps.app.goo.gl/8Ax5xuP8SX1NnTai9" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="btn-maps"
+                       onclick="pauseAutoPlayForMaps()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>Buka Google Maps</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SECTION 5 -->
+            <section class="section">
+                <video class="section-video" autoplay muted playsinline>
+                    <source src="video/6.mp4" type="video/mp4">
+                </video>
+                <!-- <div class="section-overlay"></div>
+                <div class="section-content">
+                    <h1>Terima Kasih</h1>
+                    <p>Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.</p>
+                </div> -->
+            </section>
+
         </div>
     </div>
 
     <script>
-        // Mengambil parameter '?to=' dari URL untuk menampilkan nama tamu
-        const params = new URLSearchParams(window.location.search);
-        const guestName = params.get('to');
+        const wrapper = document.getElementById('sections-wrapper');
+        const sections = document.querySelectorAll('.section');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const progressContainer = document.getElementById('progress-container');
+        const autoPlayBtn = document.getElementById('autoplay-btn');
 
-        if (guestName && guestName.trim() !== '') {
-            document.getElementById('guest-name').textContent = guestName;
+        const totalSections = sections.length;
+        const slideDuration = 5000; // 5 detik
+        let currentIndex = 0;
+        let isAutoPlay = true;
+        let autoPlayTimer = null;
+        let progressInterval = null;
+        let progressStart = 0;
+
+        // Inisialisasi Progress Bar di bagian atas
+        for (let i = 0; i < totalSections; i++) {
+            const bar = document.createElement('div');
+            bar.classList.add('progress-bar');
+            const fill = document.createElement('div');
+            fill.classList.add('progress-fill');
+            fill.id = `progress-fill-${i}`;
+            bar.appendChild(fill);
+            progressContainer.appendChild(bar);
         }
 
-        // Redirect ke index.html dan teruskan nama tamu jika ada
-        function openInvitation() {
-    const urlParams = new URLSearchParams(window.location.search);
-    urlParams.set('play', '1'); // Tandai agar audio langsung diputar
-    window.location.href = `index.html?${urlParams.toString()}`;
-}
-    </script>
+        // Fungsi pindah ke section tertentu
+        // Fungsi pindah ke section tertentu
+        function goToSection(index) {
+            if (index >= totalSections) {
+                // Jika sudah mencapai akhir, tetap di halaman terakhir dan hentikan autoplay
+                currentIndex = totalSections - 1;
+                stopAutoPlayAtEnd();
+                return;
+            } else if (index < 0) {
+                currentIndex = 0;
+            } else {
+                currentIndex = index;
+            }
 
+            // Geser wrapper secara vertikal
+            wrapper.style.transform = `translateY(-${currentIndex * 100}%)`;
+
+            // Update status tombol floating nav
+            navButtons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentIndex);
+            });
+
+            // Jika user berpindah ke section terakhir, langsung hentikan autoplay
+            if (currentIndex === totalSections - 1) {
+                stopAutoPlayAtEnd();
+            } else {
+                resetAutoPlay();
+            }
+        }
+
+        // Fungsi khusus menghentikan autoplay saat tiba di section terakhir
+        function stopAutoPlayAtEnd() {
+            isAutoPlay = false;
+            clearTimeout(autoPlayTimer);
+            clearInterval(progressInterval);
+            autoPlayBtn.textContent = '▶ Auto: OFF';
+
+            // Penuhkan semua progress bar hingga section terakhir
+            for (let i = 0; i < totalSections; i++) {
+                const fill = document.getElementById(`progress-fill-${i}`);
+                fill.style.width = '100%';
+            }
+        }
+
+        // Fungsi mengatur jalannya timer 5 detik & animasi progress bar
+        function startAutoPlay() {
+            clearInterval(autoPlayTimer);
+            clearInterval(progressInterval);
+
+            // Update tampilan bar (penuh untuk yang sudah lewat, 0 untuk yang belum)
+            for (let i = 0; i < totalSections; i++) {
+                const fill = document.getElementById(`progress-fill-${i}`);
+                if (i < currentIndex) {
+                    fill.style.width = '100%';
+                } else {
+                    fill.style.width = '0%';
+                }
+            }
+
+            if (!isAutoPlay) return;
+
+            progressStart = Date.now();
+            const currentFill = document.getElementById(`progress-fill-${currentIndex}`);
+
+            // Update animasi bar tiap 50ms
+            progressInterval = setInterval(() => {
+                const elapsed = Date.now() - progressStart;
+                const percentage = Math.min((elapsed / slideDuration) * 100, 100);
+                currentFill.style.width = `${percentage}%`;
+            }, 50);
+
+            // Pindah section setelah 5 detik
+            autoPlayTimer = setTimeout(() => {
+                goToSection(currentIndex + 1);
+            }, slideDuration);
+        }
+
+        function resetAutoPlay() {
+            startAutoPlay();
+        }
+
+        function toggleAutoPlay() {
+            isAutoPlay = !isAutoPlay;
+            autoPlayBtn.textContent = isAutoPlay ? '⏸ Auto: ON' : '▶ Auto: OFF';
+            if (isAutoPlay) {
+                startAutoPlay();
+            } else {
+                clearTimeout(autoPlayTimer);
+                clearInterval(progressInterval);
+            }
+        }
+
+        // Dukungan Swipe Atas/Bawah di Layar Sentuh HP
+        let touchStartY = 0;
+        const container = document.getElementById('app-container');
+
+        container.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            const diffY = touchStartY - touchEndY;
+
+            if (Math.abs(diffY) > 50) { // Threshold swipe minimal 50px
+                if (diffY > 0) {
+                    goToSection(currentIndex + 1); // Swipe ke atas -> next
+                } else {
+                    goToSection(currentIndex - 1); // Swipe ke bawah -> prev
+                }
+            }
+        }, { passive: true });
+
+        // Mulai auto-play saat halaman dibuka
+        startAutoPlay();
+
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let isPlaying = false;
+
+        function playMusic() {
+            bgMusic.volume = 0.5;
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicBtn.textContent = '🎵';
+            }).catch(() => {
+                // Jika browser mobile memblokir autoplay setelah redirect,
+                // audio otomatis menyala pada sentuhan layar pertama user
+                isPlaying = false;
+                musicBtn.classList.remove('playing');
+                musicBtn.textContent = '🔇';
+                document.body.addEventListener('touchstart', unlockAudio, { once: true });
+                document.body.addEventListener('click', unlockAudio, { once: true });
+            });
+        }
+
+        function unlockAudio() {
+            if (!isPlaying) {
+                playMusic();
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                musicBtn.classList.remove('playing');
+                musicBtn.textContent = '🔇';
+            } else {
+                playMusic();
+            }
+        }
+
+        // Cek apakah user datang dari klik tombol "Buka Undangan"
+        const currentParams = new URLSearchParams(window.location.search);
+        if (currentParams.get('play') === '1') {
+            playMusic();
+        }
+
+        // Atur Tanggal & Jam Acara (Format: YYYY-MM-DDTHH:MM:SS+07:00 untuk WIB)
+        const targetDate = new Date("2027-01-09T10:00:00+07:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("cd-days").textContent = "00";
+                document.getElementById("cd-hours").textContent = "00";
+                document.getElementById("cd-minutes").textContent = "00";
+                document.getElementById("cd-seconds").textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("cd-days").textContent = String(days).padStart(2, '0');
+            document.getElementById("cd-hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Jalankan langsung saat halaman dimuat dan perbarui setiap 1 detik
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
 </body>
 </html>
